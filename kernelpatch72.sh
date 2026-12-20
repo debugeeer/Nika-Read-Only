@@ -84,7 +84,12 @@ fi
 cd "$TKG_DIR"
 export INSTALL_MOD_STRIP=1
 #sed -i "linux-tkg-config/prepare" -e  's/llvm_opt=""/llvm_opt="KCFLAGS=\\"-Wno-error=discarded-qualifiers\\" HOSTCFLAGS=\\"-Wno-error=discarded-qualifiers\\""/'
-echo "# CONFIG_DEBUG_INFO_BTF is not set"         >  disable-btf.myfrag
-echo "# CONFIG_DEBUG_INFO_BTF_MODULES is not set" >> disable-btf.myfrag
+echo "# CONFIG_DEBUG_INFO_BTF is not set"         >  build.myfrag
+echo "# CONFIG_DEBUG_INFO_BTF_MODULES is not set" >> build.myfrag
+echo "# CONFIG_KERNEL_ZSTD is not set"            >> build.myfrag
+echo "# CONFIG_MODULE_COMPRESS_ZSTD is not set"   >> build.myfrag
+echo "CONFIG_KERNEL_XZ=y"                         >> build.myfrag
+echo "CONFIG_MODULE_COMPRESS_XZ=y"                >> build.myfrag
+echo 'compress="xz"' | sudo tee /etc/dracut.conf.d/xz-compress.conf
 chmod +x "install.sh"
 ./install.sh install
