@@ -927,7 +927,7 @@ chmod +x nika
 - Run:
 ```shell
 cd path/to/extracted/repository
-sudo -E ./nika
+sudo -E LC_ALL=C ./nika
 ```
 
 ### 7. Replace network (mandatory)
@@ -1030,7 +1030,7 @@ GRUB_CMDLINE_LINUX="ibt=off ..."
 ```shell
 sudo modprobe memflow
 cd path/to/extracted/repository
-sudo -E ./nika
+sudo -E LC_ALL=C ./nika
 ```
 
 ### 7.3. Spoof EDID
